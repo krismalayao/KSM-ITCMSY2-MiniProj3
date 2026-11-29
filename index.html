@@ -1,225 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kristopher Malayao | ITCMYSY2 Enterprises on AWS</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
-<style>
-:root{--ink:#17120e;--ink2:#2a211a;--orange:#f26a1b;--amber:#ffb020;--paper:#fff7ef;--line:#e9d8c6;--muted:#6b5b4d}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;font:400 17px/1.7 "IBM Plex Sans",sans-serif;color:var(--ink);background:#fff}
-h1,h2,h3{font-family:Archivo,sans-serif;font-weight:800;line-height:1.1;margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-section{padding:88px 0}
-nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
-nav .wrap{display:flex;align-items:center;gap:24px;overflow-x:auto;white-space:nowrap}
-nav b{font:800 18px Archivo,sans-serif;color:var(--orange);padding:16px 0}
-nav a{text-decoration:none;font-size:15px;padding:16px 0;color:#f3e6d8}
-nav a:hover{color:var(--amber)}
-.hero{background:var(--ink);color:#fff;padding:72px 0 88px}
-.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(40px,6vw,72px)}
-.hero h1 span{color:var(--orange)}
-.hero p{font-size:19px;max-width:30em;color:#e8d9c8}
-.btn{display:inline-block;background:var(--orange);color:var(--ink);font-weight:500;text-decoration:none;padding:12px 22px;border:0;border-radius:4px;cursor:pointer;font:500 16px "IBM Plex Sans",sans-serif}
-.btn:hover{background:var(--amber)}
-.btn.ghost{background:transparent;color:#fff;border:1.5px solid #fff;margin-left:8px}
-.btn.ghost:hover{background:#fff;color:var(--ink)}
-.photo{position:relative;aspect-ratio:4/5;background:repeating-linear-gradient(105deg,var(--orange) 0 64px,var(--ink2) 64px 76px,var(--orange) 76px 150px,var(--ink2) 150px 158px);border-radius:6px;overflow:hidden}
-.photo b{position:absolute;inset:0;display:grid;place-items:center;font:800 72px Archivo,sans-serif;color:var(--ink)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.facts{background:var(--orange);color:var(--ink)}
-.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;padding-top:28px;padding-bottom:28px}
-.facts strong{display:block;font:800 26px Archivo,sans-serif}
-.lead{color:var(--muted);max-width:40em;margin:12px 0 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{border:1.5px solid var(--line);border-top:5px solid var(--orange);border-radius:4px;padding:22px;background:#fff}
-.card h3{font-size:21px;margin-bottom:8px}
-.card p{margin:0;color:var(--muted);font-size:16px}
-.card small{display:block;margin-top:12px;font:500 13px "IBM Plex Sans",sans-serif;color:var(--ink)}
-.alt{background:var(--paper)}
-figure{margin:0}
-figure img{display:block;width:100%;height:auto;border:1.5px solid var(--line);border-radius:4px;background:#fff;cursor:zoom-in;min-height:120px}
-figcaption{font-size:15px;color:var(--muted);margin-top:10px}
-.about{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
-.about .photo{aspect-ratio:1/1}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
-.tags li{background:var(--ink);color:#fff;font-size:14px;padding:4px 12px;border-radius:99px}
-.cols{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:start}
-label{display:block;font-weight:500;margin:0 0 4px;font-size:15px}
-input,textarea{width:100%;font:400 16px "IBM Plex Sans",sans-serif;padding:10px 12px;border:1.5px solid var(--ink);border-radius:4px;margin-bottom:14px;background:#fff}
-.wall-item{background:#fff;border-left:5px solid var(--orange);padding:12px 16px;margin-bottom:14px;word-wrap:break-word}
-.wall-item b{font-weight:500}
-.wall-item time{margin-left:8px;font-size:13px;color:var(--muted)}
-.wall-item p{margin:4px 0 0;white-space:pre-wrap}
-#wallStatus{min-height:26px;color:var(--muted);font-size:15px}
-#wallStatus.err{color:#b3261e}
-#modal{display:none;position:fixed;inset:0;background:rgba(23,18,14,.92);z-index:9;padding:24px;overflow:auto;cursor:zoom-out}
-#modal img{display:block;max-width:100%;margin:0 auto;background:#fff}
-footer{background:var(--ink);color:#d9c8b6;padding:40px 0;font-size:15px}
-footer a{color:var(--amber)}
-@media(max-width:760px){.hero .wrap,.about,.cols{grid-template-columns:1fr}.photo{max-width:320px}section{padding:64px 0}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kristopher Malayao | ITCMSY2 Mini Project 3</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><div class="wrap">
-  <b>KSM / TIGER</b>
-  <a href="#about">About</a><a href="#services">AWS services</a><a href="#architecture">Architecture</a><a href="#cost">Cost estimate</a><a href="#messages">Messages</a>
-</div></nav>
 
-<header class="hero" id="home"><div class="wrap">
-  <div>
-    <h1>Hosting <span>ITCMYSY2 Enterprises</span> in the cloud.</h1>
-    <p>A secure Linux web server on AWS, built and maintained by Kristopher Malayao, Cloud System Administrator.</p>
-    <p><a class="btn" href="#architecture">See the architecture</a><a class="btn ghost" href="#messages">Leave a message</a></p>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="wrap">
+      <b class="nav__brand">KSM / TIGER</b>
+      <a href="#about">About</a>
+      <a href="#services">AWS Services</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#cost">Cost Estimate</a>
+      <a href="#messages">Messages</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="home">
+    <div class="wrap">
+      <div>
+        <h1>Hosting <span>ITCMYSY2 Enterprises</span> in the cloud.</h1>
+        <p>A secure Linux web server on AWS, built and maintained by Kristopher Malayao, Cloud System Administrator.</p>
+        <p>
+          <a class="btn" href="#architecture">See the architecture</a>
+          <a class="btn btn--ghost" href="#messages">Leave a message</a>
+        </p>
+      </div>
+      <div class="photo">
+        <b class="photo__initials">KSM</b>
+        <img data-img="profile.jpg" alt="Kristopher Malayao">
+      </div>
+    </div>
+  </header>
+
+  <!-- Key facts -->
+  <div class="facts">
+    <div class="wrap">
+      <div><strong>t2.micro</strong>1 vCPU, 1 GiB memory</div>
+      <div><strong>8 GiB gp3</strong>EBS root volume</div>
+      <div><strong>3 ports</strong>22, 80 and 443 open</div>
+      <div><strong>Auto recovery</strong>Services restart on reboot</div>
+    </div>
   </div>
-  <div class="photo"><b>KSM</b><img data-img="profile.jpg" alt="Kristopher Malayao" onerror="this.remove()"></div>
-</div></header>
 
-<div class="facts"><div class="wrap">
-  <div><strong>t2.micro</strong>1 vCPU, 1 GiB memory</div>
-  <div><strong>8 GiB gp3</strong>EBS root volume</div>
-  <div><strong>3 ports</strong>22, 80 and 443 open</div>
-  <div><strong>Auto recovery</strong>Services restart on reboot</div>
-</div></div>
+  <!-- About -->
+  <section id="about">
+    <div class="wrap about">
+      <div class="photo">
+        <b class="photo__initials">KSM</b>
+        <img data-img="profile.jpg" alt="Portrait of Kristopher Malayao">
+      </div>
+      <div>
+        <h2>Kristopher Malayao</h2>
+        <p class="lead about__role">Cloud System Administrator, ITCMYSY2 Enterprises</p>
+        <p>I deployed the company's first corporate website on Amazon Web Services. The server is public, exposes only the ports it needs, installs operating system security updates automatically, and comes back on its own after a reboot.</p>
+        <ul class="tags">
+          <li>Amazon EC2</li>
+          <li>Amazon VPC</li>
+          <li>Amazon S3</li>
+          <li>Amazon EBS</li>
+          <li>Amazon DynamoDB</li>
+          <li>AWS IAM</li>
+          <li>Ubuntu</li>
+          <li>NGINX</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-<section id="about"><div class="wrap about">
-  <div class="photo"><b>KSM</b><img data-img="profile.jpg" alt="Portrait of Kristopher Malayao" onerror="this.remove()"></div>
-  <div>
-    <h2>Kristopher Malayao</h2>
-    <p class="lead" style="margin-bottom:12px">Cloud System Administrator, ITCMYSY2 Enterprises</p>
-    <p>I deployed the company's first corporate website on Amazon Web Services. The server is public, exposes only the ports it needs, installs operating system security updates automatically, and comes back on its own after a reboot.</p>
-    <ul class="tags"><li>Amazon EC2</li><li>Amazon VPC</li><li>Amazon S3</li><li>Amazon EBS</li><li>Amazon DynamoDB</li><li>AWS IAM</li><li>Ubuntu</li><li>NGINX</li></ul>
-  </div>
-</div></section>
+  <!-- AWS services -->
+  <section id="services" class="alt">
+    <div class="wrap">
+      <h2>AWS services behind this page</h2>
+      <p class="lead">Each service below is running in this site right now.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Amazon EC2</h3>
+          <p>A t2.micro Ubuntu instance in a public subnet runs NGINX and the messages API.</p>
+          <small>Tag: Web Server: Ubuntu</small>
+        </article>
+        <article class="card">
+          <h3>Amazon EBS</h3>
+          <p>The instance's 8 GiB gp3 volume holds the operating system, this website and the API. It is deleted with the instance.</p>
+          <small>Root volume, delete on termination</small>
+        </article>
+        <article class="card">
+          <h3>Amazon S3</h3>
+          <p>Every image on this page, including the photo and diagram, loads from a public-read images folder in an S3 bucket.</p>
+          <small>Bucket policy: read-only on images/*</small>
+        </article>
+        <article class="card">
+          <h3>Amazon DynamoDB</h3>
+          <p>The Wall of Messages below saves and reads messages in an on-demand table named WallOfMessages.</p>
+          <small>Keys: pageId and createdAt</small>
+        </article>
+        <article class="card">
+          <h3>AWS IAM role</h3>
+          <p>The instance assumes an IAM role to call DynamoDB and S3, so no access keys are stored on the server.</p>
+          <small>Attached through an instance profile</small>
+        </article>
+        <article class="card">
+          <h3>Amazon VPC</h3>
+          <p>A dedicated VPC and public subnet with an internet gateway, guarded by a security group.</p>
+          <small>10.101.0.0/16 and 10.101.0.0/24</small>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section id="services" class="alt"><div class="wrap">
-  <h2>AWS services behind this page</h2>
-  <p class="lead">Each service below is running in this site right now.</p>
-  <div class="grid">
-    <div class="card"><h3>Amazon EC2</h3><p>A t2.micro Ubuntu instance in a public subnet runs NGINX and the messages API.</p><small>Tag: Web Server: Ubuntu</small></div>
-    <div class="card"><h3>Amazon EBS</h3><p>The instance's 8 GiB gp3 volume holds the operating system, this website and the API. It is deleted with the instance.</p><small>Root volume, delete on termination</small></div>
-    <div class="card"><h3>Amazon S3</h3><p>Every image on this page, including the photo and diagram, loads from a public-read images folder in an S3 bucket.</p><small>Bucket policy: read-only on images/*</small></div>
-    <div class="card"><h3>Amazon DynamoDB</h3><p>The Wall of Messages below saves and reads messages in an on-demand table named WallOfMessages.</p><small>Keys: pageId and createdAt</small></div>
-    <div class="card"><h3>AWS IAM role</h3><p>The instance assumes an IAM role to call DynamoDB and S3, so no access keys are stored on the server.</p><small>Attached through an instance profile</small></div>
-    <div class="card"><h3>Amazon VPC</h3><p>A dedicated VPC and public subnet with an internet gateway, guarded by a security group.</p><small>10.101.0.0/16 and 10.101.0.0/24</small></div>
-  </div>
-</div></section>
+  <!-- Architecture diagram -->
+  <section id="architecture">
+    <div class="wrap">
+      <h2>Architecture diagram</h2>
+      <p class="lead">Visitors reach NGINX on EC2 through the internet gateway. Images come straight from S3, and messages go to DynamoDB through the IAM role. Select the image to enlarge it.</p>
+      <figure>
+        <img data-img="architecture.png" data-zoom alt="AWS architecture diagram for ITCMYSY2 Enterprises">
+        <figcaption>Architecture of the ITCMYSY2 Enterprises web server, by Kristopher Malayao.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-<section id="architecture"><div class="wrap">
-  <h2>Architecture diagram</h2>
-  <p class="lead">Visitors reach NGINX on EC2 through the internet gateway. Images come straight from S3, and messages go to DynamoDB through the IAM role. Select the image to enlarge it.</p>
-  <figure><img data-img="architecture.png" alt="AWS architecture diagram for ITCMYSY2 Enterprises" onclick="zoom(this)"><figcaption>Architecture of the ITCMYSY2 Enterprises web server, by Kristopher Malayao.</figcaption></figure>
-</div></section>
+  <!-- Cost estimate -->
+  <section id="cost" class="alt">
+    <div class="wrap">
+      <h2>AWS cost estimate</h2>
+      <p class="lead">Monthly estimate from the AWS Pricing Calculator for EC2 with EBS storage, S3, DynamoDB and one public IPv4 address. The IAM role, VPC, subnet and security group have no charge.</p>
+      <figure>
+        <img data-img="cost-estimate.png" data-zoom alt="AWS Pricing Calculator estimate summary">
+        <figcaption>Estimate prepared by Kristopher Malayao.</figcaption>
+      </figure>
+      <a class="btn" href="https://calculator.aws/#/estimate?id=16841ad7c5d08e33989c59ccbd77db8f3ed5d2f8" target="_blank" rel="noopener">Open the full estimate in AWS Pricing Calculator</a>
+    </div>
+  </section>
 
-<section id="cost" class="alt"><div class="wrap">
-  <h2>AWS cost estimate</h2>
-  <p class="lead">Monthly estimate from the AWS Pricing Calculator for EC2 with EBS storage, S3, DynamoDB and one public IPv4 address. The IAM role, VPC, subnet and security group have no charge.</p>
-  <figure><img data-img="cost-estimate.png" alt="AWS Pricing Calculator estimate summary" onclick="zoom(this)"><figcaption>Estimate prepared by Kristopher Malayao.</figcaption></figure>
-  <p><a class="btn" id="estimateLink" href="https://calculator.aws/#/estimate?id=16841ad7c5d08e33989c59ccbd77db8f3ed5d2f8" target="_blank" rel="noopener">Open the full estimate in AWS Pricing Calculator</a></p>
-</div></section>
+  <!-- Wall of messages (DynamoDB) -->
+  <section id="messages">
+    <div class="wrap">
+      <h2>Wall of Messages</h2>
+      <p class="lead">Post a message. It is saved in Amazon DynamoDB and shown below, newest first.</p>
+      <div class="wall">
+        <form id="messageForm">
+          <label for="msgName">Your name</label>
+          <input id="msgName" type="text" maxlength="100" required>
+          <label for="msgText">Your message</label>
+          <textarea id="msgText" rows="5" maxlength="1000" required></textarea>
+          <button class="btn" type="submit" id="msgSend">Post message</button>
+          <button class="btn btn--light" type="button" id="msgRefresh">Refresh</button>
+          <p class="wall__status" id="wallStatus" role="status"></p>
+        </form>
+        <div id="wallList"></div>
+      </div>
+    </div>
+  </section>
 
-<section id="messages"><div class="wrap">
-  <h2>Wall of Messages</h2>
-  <p class="lead">Post a message. It is saved in Amazon DynamoDB and shown below, newest first.</p>
-  <div class="cols">
-    <form id="messageForm">
-      <label for="msgName">Your name</label>
-      <input id="msgName" type="text" maxlength="100" required>
-      <label for="msgText">Your message</label>
-      <textarea id="msgText" rows="5" maxlength="1000" required></textarea>
-      <button class="btn" type="submit" id="msgSend">Post message</button>
-      <button class="btn" type="button" id="msgRefresh" style="background:#fff;border:1.5px solid var(--ink)">Refresh</button>
-      <p id="wallStatus" role="status"></p>
-    </form>
-    <div id="wallList"></div>
-  </div>
-</div></section>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <p>Kristopher Malayao, ITCMYSY2 Enterprises. Hosted on AWS with EC2, EBS, S3, DynamoDB and IAM. <a href="#home">Back to top</a></p>
+    </div>
+  </footer>
 
-<footer><div class="wrap">
-  <p>Kristopher Malayao, ITCMYSY2 Enterprises. Hosted on AWS with EC2, EBS, S3, DynamoDB and IAM. <a href="#home">Back to top</a></p>
-</div></footer>
+  <!-- Image zoom modal -->
+  <div class="modal" id="modal"><img id="modalImg" alt=""></div>
 
-<div id="modal" onclick="this.style.display='none'"><img id="modalImg" alt=""></div>
-
-<script>
-// Edit these two lines if your bucket or estimate link changes.
-var IMAGE_BASE = "https://ksm-itcmsy2-s01-tiger-website.s3.us-east-1.amazonaws.com/images/";
-var ESTIMATE_URL = "https://calculator.aws/#/estimate?id=16841ad7c5d08e33989c59ccbd77db8f3ed5d2f8";
-
-document.querySelectorAll("img[data-img]").forEach(function (img) {
-  img.src = IMAGE_BASE + img.getAttribute("data-img");
-});
-if (ESTIMATE_URL.indexOf("http") === 0) { document.getElementById("estimateLink").href = ESTIMATE_URL; }
-
-function zoom(img) {
-  document.getElementById("modalImg").src = img.src;
-  document.getElementById("modal").style.display = "block";
-}
-
-var API_URL = "/api/messages";
-var wallList = document.getElementById("wallList");
-var wallStatus = document.getElementById("wallStatus");
-
-function showStatus(text, isError) {
-  wallStatus.textContent = text;
-  wallStatus.className = isError ? "err" : "";
-}
-
-function renderMessages(items) {
-  wallList.textContent = "";
-  if (!items.length) {
-    var empty = document.createElement("p");
-    empty.textContent = "No messages yet. Post the first one.";
-    wallList.appendChild(empty);
-    return;
-  }
-  items.forEach(function (item) {
-    var box = document.createElement("div");
-    box.className = "wall-item";
-    var name = document.createElement("b");
-    name.textContent = item.name;
-    var time = document.createElement("time");
-    var ms = parseInt(String(item.createdAt).split("-")[0], 10);
-    time.textContent = isNaN(ms) ? "" : new Date(ms).toLocaleString();
-    var text = document.createElement("p");
-    text.textContent = item.message;
-    box.appendChild(name); box.appendChild(time); box.appendChild(text);
-    wallList.appendChild(box);
-  });
-}
-
-function loadMessages() {
-  showStatus("Loading messages...", false);
-  return fetch(API_URL)
-    .then(function (res) { if (!res.ok) { throw new Error("Server returned " + res.status); } return res.json(); })
-    .then(function (items) { renderMessages(items); showStatus("", false); })
-    .catch(function (err) { showStatus("Could not load messages: " + err.message, true); });
-}
-
-document.getElementById("messageForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var nameInput = document.getElementById("msgName");
-  var textInput = document.getElementById("msgText");
-  var sendBtn = document.getElementById("msgSend");
-  sendBtn.disabled = true;
-  showStatus("Posting...", false);
-  fetch(API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: nameInput.value, message: textInput.value })
-  })
-    .then(function (res) { if (!res.ok) { throw new Error("Server returned " + res.status); } textInput.value = ""; return loadMessages(); })
-    .then(function () { showStatus("Message posted.", false); })
-    .catch(function (err) { showStatus("Could not post message: " + err.message, true); })
-    .then(function () { sendBtn.disabled = false; });
-});
-document.getElementById("msgRefresh").addEventListener("click", loadMessages);
-loadMessages();
-</script>
+  <script>
+  /* Site settings. Edit here if the bucket or API path changes. */
+  window.SITE_CONFIG = {
+    // Public images folder in the S3 bucket (profile.jpg, architecture.png, cost-estimate.png)
+    imageBase: "https://ksm-itcmsy2-s01-tiger-website.s3.us-east-1.amazonaws.com/images/",
+    // NGINX forwards /api/ to the Flask service, which reads and writes DynamoDB
+    apiUrl: "/api/messages"
+  };
+  
+  /* Page behavior: load S3 images and open images in a zoom modal. */
+  (function () {
+    "use strict";
+  
+    var config = window.SITE_CONFIG;
+    var modal = document.getElementById("modal");
+    var modalImg = document.getElementById("modalImg");
+  
+    // Point every <img data-img="name.ext"> at the S3 images folder.
+    document.querySelectorAll("img[data-img]").forEach(function (img) {
+      img.src = config.imageBase + img.getAttribute("data-img");
+    });
+  
+    // Hide a photo that fails to load so the initials placeholder shows.
+    document.querySelectorAll(".photo img").forEach(function (img) {
+      img.addEventListener("error", function () { img.remove(); });
+    });
+  
+    // Click an image marked data-zoom to enlarge it.
+    document.querySelectorAll("img[data-zoom]").forEach(function (img) {
+      img.addEventListener("click", function () {
+        modalImg.src = img.src;
+        modal.classList.add("is-open");
+      });
+    });
+  
+    modal.addEventListener("click", function () { modal.classList.remove("is-open"); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { modal.classList.remove("is-open"); }
+    });
+  })();
+  
+  /* Wall of Messages: reads and writes DynamoDB through the /api/messages endpoint. */
+  (function () {
+    "use strict";
+  
+    var API_URL = window.SITE_CONFIG.apiUrl;
+    var form = document.getElementById("messageForm");
+    var nameInput = document.getElementById("msgName");
+    var textInput = document.getElementById("msgText");
+    var sendBtn = document.getElementById("msgSend");
+    var list = document.getElementById("wallList");
+    var status = document.getElementById("wallStatus");
+  
+    function showStatus(text, isError) {
+      status.textContent = text;
+      status.classList.toggle("is-error", Boolean(isError));
+    }
+  
+    function checkResponse(res) {
+      if (!res.ok) { throw new Error("Server returned " + res.status); }
+      return res;
+    }
+  
+    function buildItem(item) {
+      var box = document.createElement("div");
+      box.className = "wall-item";
+  
+      var name = document.createElement("b");
+      name.textContent = item.name;
+  
+      var time = document.createElement("time");
+      var ms = parseInt(String(item.createdAt).split("-")[0], 10);
+      time.textContent = isNaN(ms) ? "" : new Date(ms).toLocaleString();
+  
+      var text = document.createElement("p");
+      text.textContent = item.message;
+  
+      box.append(name, time, text);
+      return box;
+    }
+  
+    function render(items) {
+      list.textContent = "";
+      if (!items.length) {
+        var empty = document.createElement("p");
+        empty.textContent = "No messages yet. Post the first one.";
+        list.appendChild(empty);
+        return;
+      }
+      items.forEach(function (item) { list.appendChild(buildItem(item)); });
+    }
+  
+    function load() {
+      showStatus("Loading messages...", false);
+      return fetch(API_URL)
+        .then(checkResponse)
+        .then(function (res) { return res.json(); })
+        .then(function (items) { render(items); showStatus("", false); })
+        .catch(function (err) { showStatus("Could not load messages: " + err.message, true); });
+    }
+  
+    function post(event) {
+      event.preventDefault();
+      sendBtn.disabled = true;
+      showStatus("Posting...", false);
+      fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: nameInput.value, message: textInput.value })
+      })
+        .then(checkResponse)
+        .then(function () { textInput.value = ""; return load(); })
+        .then(function () { showStatus("Message posted.", false); })
+        .catch(function (err) { showStatus("Could not post message: " + err.message, true); })
+        .then(function () { sendBtn.disabled = false; });
+    }
+  
+    form.addEventListener("submit", post);
+    document.getElementById("msgRefresh").addEventListener("click", load);
+    load();
+  })();
+  </script>
 </body>
 </html>
