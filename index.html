@@ -9,7 +9,6 @@
 </head>
 <body>
 
-  <!-- Navigation -->
   <nav class="nav">
     <div class="wrap">
       <b class="nav__brand">KSM / TIGER</b>
@@ -21,25 +20,19 @@
     </div>
   </nav>
 
-  <!-- Hero -->
-  <header class="hero" id="home">
+  <header class="hero" id="home" data-bg="building.png">
     <div class="wrap">
       <div>
-        <h1>Hosting <span>ITCMYSY2 Enterprises</span> in the cloud.</h1>
+        <h1>Hosting <span>ITCMSY2 Enterprises</span> in the cloud.</h1>
         <p>A secure Linux web server on AWS, built and maintained by Kristopher Malayao, Cloud System Administrator.</p>
         <p>
           <a class="btn" href="#architecture">See the architecture</a>
           <a class="btn btn--ghost" href="#messages">Leave a message</a>
         </p>
       </div>
-      <div class="photo">
-        <b class="photo__initials">KSM</b>
-        <img data-img="profile.jpg" alt="Kristopher Malayao">
-      </div>
     </div>
   </header>
 
-  <!-- Key facts -->
   <div class="facts">
     <div class="wrap">
       <div><strong>t2.micro</strong>1 vCPU, 1 GiB memory</div>
@@ -49,16 +42,15 @@
     </div>
   </div>
 
-  <!-- About -->
   <section id="about">
     <div class="wrap about">
       <div class="photo">
         <b class="photo__initials">KSM</b>
-        <img data-img="profile.jpg" alt="Portrait of Kristopher Malayao">
+        <img data-img="kris.png" alt="Portrait of Kristopher Malayao">
       </div>
       <div>
         <h2>Kristopher Malayao</h2>
-        <p class="lead about__role">Cloud System Administrator, ITCMYSY2 Enterprises</p>
+        <p class="lead about__role">Cloud System Administrator, ITCMSY2 Enterprises</p>
         <p>I deployed the company's first corporate website on Amazon Web Services. The server is public, exposes only the ports it needs, installs operating system security updates automatically, and comes back on its own after a reboot.</p>
         <ul class="tags">
           <li>Amazon EC2</li>
@@ -74,7 +66,6 @@
     </div>
   </section>
 
-  <!-- AWS services -->
   <section id="services" class="alt">
     <div class="wrap">
       <h2>AWS services behind this page</h2>
@@ -114,32 +105,29 @@
     </div>
   </section>
 
-  <!-- Architecture diagram -->
   <section id="architecture">
     <div class="wrap">
       <h2>Architecture diagram</h2>
       <p class="lead">Visitors reach NGINX on EC2 through the internet gateway. Images come straight from S3, and messages go to DynamoDB through the IAM role. Select the image to enlarge it.</p>
       <figure>
-        <img data-img="architecture.png" data-zoom alt="AWS architecture diagram for ITCMYSY2 Enterprises">
-        <figcaption>Architecture of the ITCMYSY2 Enterprises web server, by Kristopher Malayao.</figcaption>
+        <img data-img="architecture.png" data-zoom alt="AWS architecture diagram for ITCMSY2 Enterprises">
+        <figcaption>Architecture of the ITCMSY2 Enterprises web server, by Kristopher Malayao.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- Cost estimate -->
   <section id="cost" class="alt">
     <div class="wrap">
       <h2>AWS cost estimate</h2>
       <p class="lead">Monthly estimate from the AWS Pricing Calculator for EC2 with EBS storage, S3, DynamoDB and one public IPv4 address. The IAM role, VPC, subnet and security group have no charge.</p>
       <figure>
-        <img data-img="cost-estimate.png" data-zoom alt="AWS Pricing Calculator estimate summary">
+        <img data-img="cost_estimate.png" data-zoom alt="AWS Pricing Calculator estimate summary">
         <figcaption>Estimate prepared by Kristopher Malayao.</figcaption>
       </figure>
       <a class="btn" href="https://calculator.aws/#/estimate?id=16841ad7c5d08e33989c59ccbd77db8f3ed5d2f8" target="_blank" rel="noopener">Open the full estimate in AWS Pricing Calculator</a>
     </div>
   </section>
 
-  <!-- Wall of messages (DynamoDB) -->
   <section id="messages">
     <div class="wrap">
       <h2>Wall of Messages</h2>
@@ -159,22 +147,18 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="wrap">
-      <p>Kristopher Malayao, ITCMYSY2 Enterprises. Hosted on AWS with EC2, EBS, S3, DynamoDB and IAM. <a href="#home">Back to top</a></p>
+      <p>Kristopher Malayao, ITCMSY2 Enterprises. Hosted on AWS with EC2, EBS, S3, DynamoDB and IAM. <a href="#home">Back to top</a></p>
     </div>
   </footer>
 
-  <!-- Image zoom modal -->
   <div class="modal" id="modal"><img id="modalImg" alt=""></div>
 
   <script>
   /* Site settings. Edit here if the bucket or API path changes. */
   window.SITE_CONFIG = {
-    // Public images folder in the S3 bucket (profile.jpg, architecture.png, cost-estimate.png)
-    imageBase: "https://ksm-itcmsy2-s01-tiger-website.s3.us-east-1.amazonaws.com/images/",
-    // NGINX forwards /api/ to the Flask service, which reads and writes DynamoDB
+    imageBase: "https://ksm-itcmsy2-s01-tiger-website.s3.us-east-1.amazonaws.com/",
     apiUrl: "/api/messages"
   };
   
@@ -186,17 +170,19 @@
     var modal = document.getElementById("modal");
     var modalImg = document.getElementById("modalImg");
   
-    // Point every <img data-img="name.ext"> at the S3 images folder.
     document.querySelectorAll("img[data-img]").forEach(function (img) {
       img.src = config.imageBase + img.getAttribute("data-img");
     });
+
+    document.querySelectorAll("[data-bg]").forEach(function (el) {
+      var url = config.imageBase + el.getAttribute("data-bg");
+      el.style.backgroundImage = "linear-gradient(rgba(23, 18, 14, 0.78), rgba(23, 18, 14, 0.78)), url('" + url + "')";
+    });
   
-    // Hide a photo that fails to load so the initials placeholder shows.
     document.querySelectorAll(".photo img").forEach(function (img) {
       img.addEventListener("error", function () { img.remove(); });
     });
   
-    // Click an image marked data-zoom to enlarge it.
     document.querySelectorAll("img[data-zoom]").forEach(function (img) {
       img.addEventListener("click", function () {
         modalImg.src = img.src;

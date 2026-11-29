@@ -106,13 +106,12 @@ section { padding: 88px 0; }
 
 .hero {
   padding: 72px 0 88px;
-  background: var(--ink);
+  background: var(--ink) center / cover no-repeat;
   color: #fff;
 }
 .hero .wrap {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1fr;
   align-items: center;
 }
 .hero h1 { font-size: clamp(40px, 6vw, 72px); }
@@ -280,7 +279,6 @@ input, textarea {
 .footer a { color: var(--amber); }
 
 @media (max-width: 960px) {
-  .hero .wrap { gap: 32px; }
   .about { grid-template-columns: 1fr 1.6fr; gap: 28px; }
   .wall { grid-template-columns: 1fr; }
   .wall #wallList { order: -1; }
@@ -296,9 +294,8 @@ input, textarea {
   .nav a { padding: 14px 0; }
 
   .hero { padding: 48px 0 56px; }
-  .hero .wrap, .about { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
   .hero p { font-size: 17px; }
-  .hero .photo { order: -1; max-width: 260px; }
   .about .photo { max-width: 260px; }
   .photo__initials { font-size: 56px; }
 
